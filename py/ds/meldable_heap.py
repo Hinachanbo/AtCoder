@@ -39,6 +39,8 @@ class MeldableHeap:
         return r == -1
 
     def top(self, r):
+        if r == -1:
+            raise IndexError("top from empty heap")
         return self.key[r]
 
     def add(self, r, v):
@@ -95,6 +97,8 @@ class MeldableHeap:
         return self.meld(r, v)
 
     def pop(self, r):
+        if r == -1:
+            raise IndexError("pop from empty heap")
         self._push_down(r)
         return self.meld(self.left[r], self.right[r])
 

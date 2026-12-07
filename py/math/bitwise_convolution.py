@@ -1,6 +1,7 @@
 """
 ビット演算の畳み込み（配列長は 2^n で a, b 同じ長さ）
 mod を省略すると mod を取らない整数のまま計算する。
+xor_convolution に mod を渡すときは奇素数であること（2^n の逆元をフェルマーの小定理で求める）。
 
 xor_convolution(a, b, mod)     # c[k] = Σ_{i ^ j = k} a[i]*b[j]     O(n 2^n)
 and_convolution(a, b, mod)     # c[k] = Σ_{i & j = k} a[i]*b[j]     O(n 2^n)

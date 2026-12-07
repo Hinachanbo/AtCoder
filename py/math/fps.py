@@ -19,7 +19,7 @@ fps_eval(f, x)             # f(x)  O(N)
 taylor_shift(f, c)         # f(x + c) の係数  O(N log N)
 
 係数は 0 以上 MOD 未満に正規化して渡すこと（結果も正規化されている）。
-目安（PyPy、N = 5e5）: inv 1 秒、log 1.3 秒、exp / sqrt は inv の 1.5〜2 倍、pow は log + exp。
+目安（PyPy、N = 5e5）: inv 0.5 秒、log / sqrt 0.7 秒、exp / pow 1.6 秒。
 
 使用例:
 """

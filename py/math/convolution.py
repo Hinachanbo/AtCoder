@@ -4,7 +4,7 @@
 
 convolution(a, b)                 # mod 998244353
 convolution_mod(a, b, mod)        # 任意 mod（10^9+7 など）。3つの NTT 素数で畳み込んで Garner で復元。約3倍遅い
-convolution_ll(a, b)              # mod を取らない整数の畳み込み（結果の絶対値が 約5.9e25 未満であること）
+convolution_ll(a, b)              # mod を取らない整数の畳み込み（結果の絶対値が 約2.9e25 未満であること）
 
 butterfly(a) / butterfly_inv(a)   # 長さが2冪のリストをその場で NTT / 逆 NTT（逆は 1/n 倍しないことに注意）
 

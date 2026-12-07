@@ -1,7 +1,7 @@
 """
 素数の個数 π(N)・素数の総和（Lucy DP）と、乗法的関数の和（min_25 篩の後半）
 
-prime_count(n)            : n 以下の素数の個数   O(N^(3/4))  PyPy で N = 10^11 が数秒
+prime_count(n)            : n 以下の素数の個数   O(N^(3/4))  PyPy で N = 10^11 が約 0.5 秒
 prime_sum(n, mod=None)    : n 以下の素数の総和
 prime_count_table(n)      : (sq, small, large)
                             small[v] = π(v)      (0 <= v <= sq = floor(√n))

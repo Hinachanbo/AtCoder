@@ -16,7 +16,7 @@ class PalindromicTree:
                             # 「i で終わる回文の個数」= depth[suffix_node[i]]
     pt.count()              # cnt[v] = 回文 v の s 中での出現回数、のリストを返す  O(N)
     pt.total_palindromes()  # 回文である部分文字列の総数（位置が違えば別に数える）
-    pt.get(v)               # 頂点 v の回文そのもの（s のスライス）
+    pt.get(v)               # 頂点 v の回文そのもの（s のスライス。s が文字列でも文字のリストで返る）
 
     使用例:
     """

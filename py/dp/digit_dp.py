@@ -16,6 +16,8 @@ from typing import Callable, Hashable, Optional
           leading_zero=True にすると先頭のゼロを飛ばす（最初の非ゼロの桁から trans に渡る）。
           count_range は r と l-1 で桁数が変わるので、先頭のゼロで状態が変わる trans のときは
           leading_zero=True を指定すること。
+          leading_zero=True のとき、数 0 は trans を一度も通らず accept(init) だけで判定される。
+          digit_dp_max は n < 0 のときと受理される数が無いときに None を返す。
 """
 def _digits(n: int, base: int, width: Optional[int] = None) -> list[int]:
     # width を指定すると上位を 0 で埋めて width 桁にする
