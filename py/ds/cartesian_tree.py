@@ -15,7 +15,7 @@ def cartesian_tree(a):
 
     最大値を根にしたいときは cartesian_tree([-v for v in a])
 
-    使用例:
+    使用例:AGC 005-B Minimum Sum https://atcoder.jp/contests/agc005/tasks/agc005_b
     """
     n = len(a)
     par = [-1] * n
