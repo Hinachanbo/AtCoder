@@ -12,6 +12,7 @@ class UnionFind:
     uf.groups()      # 連結成分ごとの頂点リスト  O(N)
 
     使用例:
+    ABC287-C Path Graph? https://atcoder.jp/contests/abc287/submissions/81377017
     """
 
     def __init__(self, n):

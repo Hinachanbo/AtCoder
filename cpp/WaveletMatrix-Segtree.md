@@ -1,18 +1,19 @@
-# Wavelet matrix
+# Wavelet matrix of Segtree
 ## 概要
-https://ei1333.github.io/library/structure/wavelet/wavelet-matrix.hpp  
-2次元平面上にある点が事前に与えられている時、オンラインでいろいろなクエリを処理する
+2次元平面上にある点が事前に与えられている時、オンラインでいろいろなクエリを処理する  
+Wavelet Matrixとセグメント木を組み合わせることで、区間に対する条件付きの集約や検索を効率的に行
 ## 使い方
-WaveletMatrix<T,64> (v) : 各要素の高さ v を初期値として構築する.  
-access(k) : k番目の要素を返す.  
-rank(x, r) : 区間 [0,r)に含まれる x の個数を返す.  
-kth_smallest(l, r, k) : 区間[l,r)の要素のうち k番目(0-indexed) に小さいものを返す.  
-kth_largest(l, r, k) : 区間[l,r)の要素のうちk番目 (0-indexed) に大きいものを返す.  
-range_freq(l, r, lower, upper) : 区間[l,r)の要素のうち[lower,upper)である要素数を返す.  
-prev_value(l, r, upper) : 区間[l,r)の要素のうち upper の次に小さいものを返す.  
-next_value(l, r, lower) : 区間[l,r)の要素のうち lower の次に大きいものを返す.  
-## コード
+update(int idx, T val) : セグ木の位置idxの値をvalに更新する  
+query(int r, T upper) : 区間[0,r)の要素のうち値が[0,upper)に属するものに対して、セグ木上の値を集約して返す
+## コード 
 ```cpp
+// Wavelet Matrixに乗せるセグ木（現在は最大値）
+const ll INF = 1e18;
+using S = ll;
+S op(S a, S b) { return max(a,b); };
+S e() { return -INF; };
+
+
 struct SuccinctIndexableDictionary {
   unsigned long long length;
   unsigned long long blocks;
@@ -51,28 +52,49 @@ struct WaveletMatrix {
   unsigned long long length;
   SuccinctIndexableDictionary matrix[MAXLOG];
   int mid[MAXLOG];
+  vector<int> pos[MAXLOG];
+  segtree<S,op,e> seg[MAXLOG];
 
   WaveletMatrix() = default;
 
   WaveletMatrix(vector<T> v) : length(v.size()) {
     vector<T> l(length), r(length);
+    vector<ll> ord(length), l_ord(length), r_ord(length);
+    iota(ALL(ord),0);
     for (int level = MAXLOG - 1; level >= 0; level--) {
       matrix[level] = SuccinctIndexableDictionary(length + 1);
+      seg[level] = segtree<S,op,e>(length);
       int left = 0, right = 0;
       for (unsigned long long i = 0; i < length; i++) {
         if (((v[i] >> level) & 1)) {
           matrix[level].set(i);
-          r[right++] = v[i];
+          r[right] = v[i];
+          r_ord[right] = ord[i];
+          right++;
         } else {
-          l[left++] = v[i];
+          l[left] = v[i];
+          l_ord[left] = ord[i];
+          left++;
         }
       }
       mid[level] = left;
       matrix[level].build();
       v.swap(l);
+      ord.swap(l_ord);
       for (int i = 0; i < right; i++) {
         v[left + i] = r[i];
+        ord[left + i] = r_ord[i];
       }
+      pos[level].resize(length);
+      for (int i = 0; i < length; i++) {
+        pos[level][ord[i]] = i;
+      }
+    }
+  }
+
+  void update(int idx, T val) {
+    for(int level=MAXLOG-1; level >= 0; level--) {
+        seg[level].set(pos[level][idx], val);
     }
   }
 
@@ -127,6 +149,26 @@ struct WaveletMatrix {
       if (f) ret += matrix[level].rank(false, r) - matrix[level].rank(false, l);
       tie(l, r) = succ(f, l, r, level);
     }
+    return ret;
+  }
+
+  ll query(int r, T upper) {
+    ll ret = -INF;
+    ll l = 0;
+    for (int level = MAXLOG - 1; level >= 0; level--) {
+      bool f = ((upper >> level) & 1);
+      ll l0 = matrix[level].rank(false, l);
+      ll r0 = matrix[level].rank(false, r);
+      if (f) {
+        chmax(ret, seg[level].prod(l0,r0));
+        l = matrix[level].rank(true,l)+mid[level];
+        r = matrix[level].rank(true,r)+mid[level];
+      }else{
+        l=l0;
+        r=r0;
+      }
+    }
+    // chmax(ret, seg[0].prod(l,r)); // value==upper
     return ret;
   }
 
@@ -193,5 +235,13 @@ struct CompressedWaveletMatrix {
     auto ret = mat.next_value(l, r, get(lower));
     return ret == -1 ? T(-1) : ys[ret];
   }
-}
+
+  void update(int idx, ll val) {
+    mat.update(idx, val);
+  }
+
+  ll query(int r, const T& upper) {
+    return mat.query(r, get(upper));
+  }
+};
 ```
