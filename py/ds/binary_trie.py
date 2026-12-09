@@ -16,7 +16,10 @@ class BinaryTrie:
 
     「全要素に xor をかける」操作は、外で累積 xor を持って各クエリの xor 引数に渡す。
 
-    使用例: Library-Checker Set Xor-Min https://judge.yosupo.jp/submission/422286
+    使用例:
+    Library-Checker Set Xor-Min https://judge.yosupo.jp/submission/422286
+    Binary_Trieが持つ2要素のXor-Min ノードを追加し、追加のたびに通ってきたパスのノードを更新
+    ABC308-G Minumum Xor Pair Query https://atcoder.jp/contests/abc308/submissions/81373348
     """
 
     def __init__(self, bit_len=30):

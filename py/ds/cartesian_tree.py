@@ -15,7 +15,13 @@ def cartesian_tree(a):
 
     最大値を根にしたいときは cartesian_tree([-v for v in a])
 
-    使用例:AGC 005-B Minimum Sum https://atcoder.jp/contests/agc005/tasks/agc005_b
+    使用例:
+    全部分配列の最小値の総和
+    AGC 005-B Minimum Sum https://atcoder.jp/contests/agc005/tasks/agc005_b
+    ヒストグラム中の最大長方形
+    ABC189-C Mandarin Orange https://atcoder.jp/contests/abc189/submissions/81371676
+    その要素を最小値とする最大の区間と区間和
+    ABC311-G One More Grid Task https://atcoder.jp/contests/abc311/submissions/81372455
     """
     n = len(a)
     par = [-1] * n

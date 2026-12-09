@@ -19,6 +19,11 @@ class ConvexHullTrick:
     すべて整数演算（誤差なし）。
 
     使用例:
+    ConvexHullTrick
+    EDPC - Z Frog 3: https://atcoder.jp/contests/dp/submissions/81370095
+    ABC228-H Histogram : https://atcoder.jp/contests/abc228/submissions/81371296
+    LiChaoTree
+    ABC353 G - Merchant Takahashi https://atcoder.jp/contests/abc353/submissions/81371565
     """
 
     def __init__(self, is_min=True):

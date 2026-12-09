@@ -21,6 +21,8 @@ class SegTree:
       区間gcd   SegTree(math.gcd, 0, n)
 
     使用例:
+    区間max
+    ABC353 G - Merchant Takahashi https://atcoder.jp/contests/abc353/submissions/81371565
     """
 
     def __init__(self, op, e, v):

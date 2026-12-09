@@ -17,6 +17,16 @@ class XorBasis:
     N 個の数から作れる値 v について、v を作る選び方は 2^(N - rank) 通り。
 
     使用例:
+    グラフを「全域木」と「閉路」に分解する
+    ① BFS で全域木を作り、頂点1から各頂点への木上のパスの XOR A_v を求める
+    ② 木に含まれない辺 (u, v, w) がつくる閉路の XOR (A_u ^ A_v ^ w) を XorBasis に入れる
+       （辺は往復すれば打ち消し合うので、どの閉路も好きなだけ XOR できる）
+    ③ B_v = min_xor(A_v) で正規化する
+       f(x) = min_xor(x) は f(x ^ y) = f(x) ^ f(y) を満たすので、
+       u-v 間の最小値 f(A_u ^ A_v) は B_u ^ B_v になる
+    ④ B_i ^ B_j <= K を満たす組 (i < j) の個数を BinaryTrie で数える
+       count_less(K + 1, B_v) で数えてから add(B_v) する (各組を1回ずつ数える) 
+    ABC451 G - Minimum XOR Walk https://atcoder.jp/contests/abc451/submissions/81374016
     """
 
     def __init__(self, a=()):
