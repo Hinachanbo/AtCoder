@@ -13,6 +13,12 @@ class WeightedUnionFind:
     重みが mod 上の値・xor などのときは + - を書き換えて使う。
 
     使用例:
+    基本
+    ABC087-D People on a Line https://atcoder.jp/contests/abc087/submissions/81377404
+    ABC328-F Good Set Query https://atcoder.jp/contests/abc328/submissions/81378604
+
+    非零閉路が存在するグラフ
+    ABC280-F Pay or Receive https://atcoder.jp/contests/abc280/submissions/81378287
     """
 
     def __init__(self, n):
@@ -25,11 +31,13 @@ class WeightedUnionFind:
         par = self.par
         pot = self.pot
         # 根までのパスを集めてから、根に近い側から順に付け替える
+        # 各操作をほぼO(1)にできる
         path = []
         while par[a] >= 0:
             path.append(a)
             a = par[a]
         for v in reversed(path):
+            # 圧縮するにあたり、親との差(pot)を足しこみ、根との差にしておく
             pot[v] += pot[par[v]]
             par[v] = a
         return a
@@ -47,9 +55,11 @@ class WeightedUnionFind:
         # weight[rb] - weight[ra] に直す
         w += pot[a] - pot[b]
         par = self.par
+        # サイズが大きいほうを下につけるようにする
         if par[ra] > par[rb]:
             ra, rb = rb, ra
             w = -w
+        #サイズの更新
         par[ra] += par[rb]
         par[rb] = ra
         pot[rb] = w
