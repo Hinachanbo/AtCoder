@@ -7,6 +7,8 @@ class CumulativeSum2D:
     cs.sum(i1, j1, i2, j2)           # i1 <= i < i2, j1 <= j < j2 の総和
 
     使用例:
+    中央値の最小値を二部探索と2次元累積和で求める
+    https://atcoder.jp/contests/abc203/submissions/81375007
     """
 
     def __init__(self, grid):

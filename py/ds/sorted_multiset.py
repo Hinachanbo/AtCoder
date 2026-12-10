@@ -188,3 +188,148 @@ class SortedSet(SortedMultiset):
             mid = len(b) >> 1
             self.a[i:i + 1] = [b[:mid], b[mid:]]
         return True
+
+class IntervalSet:
+    """
+    区間を set で管理するテク（SortedSet 版）
+    整数の集合を、互いに交わらない半開区間 [l, r) の集まりで持つ。
+
+    interval_set.py（リスト版）と同じ使い方。内部を SortedSet + dict にしたので、
+    互いに交わらない区間が大量に残るケースでも O(N^2) にならない。
+    1操作 ならし O(√N × (1 + 変化した区間数))。
+
+    merge_adjacent=True （既定）: 接している区間 ([1, 3) と [3, 5)) も1つにまとめる
+    merge_adjacent=False        : 共有点がある区間だけまとめる（[1, 3) と [3, 5) は別のまま）
+                                  → 「区間 = 連結成分」として使うとき
+    s = IntervalSet()      # または IntervalSet(merge_adjacent=False)
+    s.add(l, r)            # [l, r) を追加。新たに増えた要素数を返す
+    s.remove(l, r)         # [l, r) を削除。減った要素数を返す
+    s.add_point(x) / s.remove_point(x)
+    x in s                 # x が含まれるか
+    s.get(x)               # x を含む区間 (l, r)。無ければ None
+    s.same(x, y)           # x と y が同じ区間に含まれるか
+    s.mex(x=0)             # x 以上で、集合に含まれない最小の整数
+    s.total                # 含まれる整数の個数（区間長の合計）
+    len(s)                 # 区間の個数
+    for l, r in s          # 区間を昇順に列挙
+    s.last_merged          # 直前の add で取り込んだ既存区間の個数
+
+    使用例（ABC364 F Range Connect MST）:
+        s = IntervalSet(merge_adjacent=False)
+        for c, l, r in sorted(queries):          # l, r は 1-indexed の閉区間
+            u = s.add(l, r + 1)                  # 新しく被覆された点の数
+            ans += c * (s.last_merged + u)       # 交わった区間の数 + 未被覆の点の数
+        ok = len(s) == 1 and s.total == N
+    """
+
+    def __init__(self, merge_adjacent=True):
+        self.S = SortedSet()  # 区間の左端
+        self.R = {}           # 左端 -> 右端
+        self.total = 0
+        self.merge_adjacent = merge_adjacent
+        self.last_merged = 0
+
+    def __len__(self):
+        return len(self.S)
+
+    def __iter__(self):
+        R = self.R
+        for l in self.S:
+            yield l, R[l]
+
+    def __repr__(self):
+        return "IntervalSet(" + str(list(self)) + ")"
+
+    def get(self, x):
+        l = self.S.le(x)
+        if l is not None and x < self.R[l]:
+            return l, self.R[l]
+        return None
+
+    def __contains__(self, x):
+        l = self.S.le(x)
+        return l is not None and x < self.R[l]
+
+    def same(self, x, y):
+        l = self.S.le(x)
+        if l is None:
+            return False
+        r = self.R[l]
+        return x < r and l <= y < r
+
+    def mex(self, x=0):
+        # merge_adjacent=False だと区間が接していることがあるので、続く限りたどる
+        S = self.S
+        R = self.R
+        while True:
+            l = S.le(x)
+            if l is None or R[l] <= x:
+                return x
+            x = R[l]
+
+    def add(self, l, r):
+        self.last_merged = 0
+        if l >= r:
+            return 0
+        S = self.S
+        R = self.R
+        adj = self.merge_adjacent
+        # まとめる最初の区間を探す
+        a = S.le(l)
+        if a is not None and (R[a] < l if adj else R[a] <= l):
+            a = S.gt(a)
+        elif a is None:
+            a = S.ge(l)
+        removed = 0
+        merged = 0
+        nl, nr = l, r
+        while a is not None and (a <= r if adj else a < r):
+            b = R.pop(a)
+            S.discard(a)
+            removed += b - a
+            merged += 1
+            if a < nl:
+                nl = a
+            if b > nr:
+                nr = b
+            a = S.gt(a)
+        S.add(nl)
+        R[nl] = nr
+        diff = (nr - nl) - removed
+        self.total += diff
+        self.last_merged = merged
+        return diff
+
+    def remove(self, l, r):
+        if l >= r:
+            return 0
+        S = self.S
+        R = self.R
+        # [l, r) と共通部分を持つ最初の区間を探す
+        a = S.le(l)
+        if a is not None and R[a] <= l:
+            a = S.gt(a)
+        elif a is None:
+            a = S.ge(l)
+        removed = 0
+        keep = []
+        while a is not None and a < r:
+            b = R.pop(a)
+            S.discard(a)
+            removed += min(b, r) - max(a, l)
+            if a < l:
+                keep.append((a, l))   # 左にはみ出した部分は残す
+            if b > r:
+                keep.append((r, b))   # 右にはみ出した部分は残す
+            a = S.gt(a)
+        for x, y in keep:
+            S.add(x)
+            R[x] = y
+        self.total -= removed
+        return removed
+
+    def add_point(self, x):
+        return self.add(x, x + 1)
+
+    def remove_point(self, x):
+        return self.remove(x, x + 1)

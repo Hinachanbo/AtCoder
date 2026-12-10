@@ -1,5 +1,6 @@
 from bisect import bisect_left, bisect_right
 
+#遅い場合があるので、sorted_multiset.pyのIntervalSetを用いる
 
 class IntervalSet:
     """

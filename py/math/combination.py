@@ -21,6 +21,8 @@ class Combination:
           math/arbitrary_mod_binomial.py）。
 
     使用例:
+    fpsを組み合わせに帰着させて解く
+    ABC171- F Strivore https://atcoder.jp/contests/abc171/submissions/81383885
     """
 
     def __init__(self, n, mod=MOD):

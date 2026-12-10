@@ -22,6 +22,8 @@ taylor_shift(f, c)         # f(x + c) の係数  O(N log N)
 目安（PyPy、N = 5e5）: inv 0.5 秒、log / sqrt 0.7 秒、exp / pow 1.6 秒。
 
 使用例:
+Σs[i+j]t[j]は求められないので、tを反転させる
+ABC196-F Substring 2 https://atcoder.jp/contests/abc196/submissions/81383050
 """
 
 MOD = 998244353

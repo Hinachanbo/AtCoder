@@ -25,6 +25,9 @@ class EulerTour:
     et.subtree_size(v)
 
     使用例:
+    頂点 u の部分木のうち、深さ（根からの距離）が D の頂点の個数を答える
+    Wavelet Matrixをオイラーツアー順に並べた深さ et.to_seq(et.depth) で構築し、rank(tin[u], tout[u], D)
+    ABC202-E Count Descendants https://atcoder.jp/contests/abc202/submissions/81382755
     """
 
     def __init__(self, g, root=0):
