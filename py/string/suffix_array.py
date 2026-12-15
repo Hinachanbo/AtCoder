@@ -11,6 +11,7 @@ sa_search(s, sa, p)  : s の中に p が現れる開始位置を sa 上の区間
 SA-IS は再帰するが、1回ごとに長さが半分以下になるので深さは O(log N)（再帰上限の変更は不要）。
 
 使用例:
+ABC362-G Count Substring Query https://atcoder.jp/contests/abc362/submissions/81397801
 """
 
 

@@ -1,3 +1,27 @@
+def find_centroid(g):
+    """
+    重心
+    ABC362-F Perfect Matching on a Tree https://atcoder.jp/contests/abc362/submissions/81397170
+    """
+    n = len(g)
+    par = [-1] * n
+    bfs = [0]
+    for v in bfs:
+        for to in g[v]:
+            if to != par[v]:
+                par[to] = v
+                bfs.append(to)
+    size = [1] * n
+    for v in reversed(bfs):
+        mx = n - size[v]
+        for to in g[v]:
+            if to != par[v]:
+                mx = max(mx, size[to])
+        if mx <= n // 2:
+            return v
+        if par[v] != -1:
+            size[par[v]] += size[v]
+
 def centroid_decomposition(g):
     """
     重心分解  O(N log N)。非再帰。森でもよい。

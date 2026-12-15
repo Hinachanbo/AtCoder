@@ -23,6 +23,7 @@ class AhoCorasick:
       ac.order     : 根からの BFS 順
 
     使用例:
+    ABC362-G Count Substring Query https://atcoder.jp/contests/abc362/submissions/81397745
     """
 
     def __init__(self, char_size=26, base=97):

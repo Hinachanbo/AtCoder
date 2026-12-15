@@ -21,6 +21,22 @@ lcm_convolution(a, b, mod)  # c[k] = Σ_{lcm(i,j)=k} a[i]*b[j]  （k <= N の範
   ビット演算の畳み込み（and / or / xor）は bitwise_convolution.py
 
 使用例:
+ABC172-D Sum of Divisors https://atcoder.jp/contests/abc172/submissions/81498905
+約数系ゼータ変換を用いた約数の個数のリスト作成（リストの全要素を1→nを割り切る数をそれぞれで数えると約数の個数に）
+ABC304-F Shift Table https://atcoder.jp/contests/abc304/submissions/81502303
+約数系メビウス変換（周期の長さがN→重複しているものを除いて、最短周期がNのものに変換）
+ABC177-E Coprime https://atcoder.jp/contests/abc177/submissions/81499020
+倍数系ゼータ変換を用いた倍数の個数のリスト作成
+ABC162-E Sum of gcd of Tuples (Hard) https://atcoder.jp/contests/abc162/submissions/81498794
+倍数系メビウス変換（すべてがdの倍数→すべてがちょうどd）
+
+ABC206-E Devide Both
+https://atcoder.jp/contests/abc206/submissions/81501235
+(1) 倍数系メビウス変換（dの倍数→ちょうどd）
+https://atcoder.jp/contests/abc206/submissions/81501194
+(2) divisor_mobiusを用いたメビウス関数の作成とdivisor_zetaを用いた約数系包除原理
+https://atcoder.jp/contests/abc206/submissions/81501380
+(3) gcd畳み込み
 """
 
 
