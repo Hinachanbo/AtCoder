@@ -9,6 +9,9 @@ quotient_ranges(n)     : floor(n / i) が等しい i の区間を列挙         
 ceil_div(a, b)         : 切り上げ除算
 
 使用例:
+ABC230-E Fraction Floor Sum https://atcoder.jp/contests/abc230/submissions/81489139
+ABC414-E Count A%B=C https://atcoder.jp/contests/abc414/submissions/81489312
+quotinent_ranges
 """
 
 

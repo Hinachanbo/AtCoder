@@ -123,14 +123,21 @@ def mod_order(a, m):
     a %= m
     if m == 1:
         return 1
+    #gcdが1でないなら、逆元を持たない
     if gcd(a, m) != 1:
         return -1
     # φ(m) を求め、その約数のうち a^d = 1 となる最小の d まで削る
     phi = m
     for q in _prime_factors(m):
+        # qhi(1-1/q)と同じ
         phi -= phi // q
     d = phi
     for q in _prime_factors(phi):
+        #位数oはa^x = 1(mod m)になる最小の正整数x
+        #aをかけ続けると、周期oで値が周回する
+        #そのため、a^x = 1(mod m) ⇔ xはoの倍数
+        #現在dはoがもつどの素数についても指数が大きいまたは等しい
+        #そのため、xはoの倍数であることを確かめながらdを素因数で割り続ければよい
         while d % q == 0 and pow(a, d // q, m) == 1:
             d //= q
     return d
