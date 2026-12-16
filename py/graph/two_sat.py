@@ -12,6 +12,8 @@ class TwoSAT:
     ts.answer                   # satisfiable() が True のとき、割り当ての一例（bool のリスト）
 
     使用例:
+    ABC210 F- Coprime Solitaire https://atcoder.jp/contests/abc210/submissions/81417496
+    「どれか1つ」という条件を累積条件のような補助ノードを作って密な状態を解決する
     """
 
     def __init__(self, n):

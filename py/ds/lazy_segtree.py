@@ -35,6 +35,8 @@ class LazySegTree:
     特化版 RangeAddRangeMin / RangeAffineRangeSum を使うと関数を書かずに済む。
 
     使用例:
+    区間アフィン変換
+    ABC332-F Random Update Query https://atcoder.jp/contests/abc332/submissions/81417155
     """
 
     def __init__(self, op, e, mapping, composition, id_, v):

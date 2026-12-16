@@ -20,6 +20,7 @@ class Doubling:
     行き先が無い頂点（根など）は to[v] = v としておくとよい。
 
     使用例:
+    ABC488 D - Moving Rooms https://atcoder.jp/contests/abc488/submissions/81446365
     """
 
     def __init__(self, to, max_k, weight=None, op=None, e=0):
